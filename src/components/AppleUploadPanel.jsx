@@ -122,13 +122,13 @@ export default function AppleUploadPanel({
   );
 
   return (
-    <div className="space-y-5 animate-fadeIn">
+    <div className="space-y-4 sm:space-y-5 animate-fadeIn">
       {/* Upload Dropzone Card */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`relative w-full bg-white rounded-apple-md border-[1.5px] transition-all p-6 sm:p-8 flex flex-col items-center justify-center text-center select-none ${
+        className={`relative w-full bg-white rounded-apple-md border-[1.5px] transition-all p-5 sm:p-8 flex flex-col items-center justify-center text-center select-none ${
           isDragOver
             ? 'border-[#0071e3] bg-[#0071e3]/[0.03]'
             : 'border-dashed border-[#d2d2d7] hover:border-[#86868b]'
@@ -140,38 +140,38 @@ export default function AppleUploadPanel({
           </div>
         )}
 
-        <div className="w-12 h-12 rounded-full bg-[#f5f5f7] flex items-center justify-center mb-3 text-[#0071e3]">
-          <UploadCloud className="w-6 h-6 stroke-[1.5]" />
+        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#f5f5f7] flex items-center justify-center mb-2.5 sm:mb-3 text-[#0071e3]">
+          <UploadCloud className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.5]" />
         </div>
 
-        <h3 className="text-[17px] font-semibold text-[#1d1d1f] tracking-tight mb-1">
+        <h3 className="text-[16px] sm:text-[17px] font-semibold text-[#1d1d1f] tracking-tight mb-1">
           {isUploading ? 'Parsing daily workbooks in-memory...' : 'Drop Daily Excel Reports Here'}
         </h3>
 
-        <p className="text-[13px] text-[#6e6e73] max-w-[460px] mb-5">
-          Select multiple daily Excel files (.xlsx/.xls) or drop an entire folder. All processing runs locally in memory.
+        <p className="text-[12px] sm:text-[13px] text-[#6e6e73] max-w-[460px] mb-4 sm:mb-5 leading-relaxed">
+          Upload multiple daily Excel files (.xlsx/.xls) or an entire folder. All processing runs locally in browser memory.
         </p>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        {/* Action Buttons: Responsive for phones */}
+        <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-2.5">
           <button
             type="button"
             disabled={isUploading}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium rounded-apple-pill transition-all active:scale-[0.98] shadow-xs"
+            className="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center space-x-2 px-5 py-2.5 bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium rounded-apple-pill transition-all active:scale-[0.98] shadow-xs"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5" />
-            <span>Choose Files</span>
+            <FileSpreadsheet className="w-4 h-4" />
+            <span>Choose Excel Files</span>
           </button>
 
           <button
             type="button"
             disabled={isUploading}
             onClick={() => folderInputRef.current?.click()}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-[#f5f5f7] border border-[#d2d2d7] text-[#1d1d1f] text-[13px] font-medium rounded-apple-pill transition-all active:scale-[0.98]"
+            className="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center space-x-2 px-5 py-2.5 bg-white hover:bg-[#f5f5f7] border border-[#d2d2d7] text-[#1d1d1f] text-[13px] font-medium rounded-apple-pill transition-all active:scale-[0.98]"
           >
-            <FolderUp className="w-3.5 h-3.5 text-[#6e6e73]" />
-            <span>Choose Folder</span>
+            <FolderUp className="w-4 h-4 text-[#6e6e73]" />
+            <span>Choose Entire Folder</span>
           </button>
         </div>
 
@@ -205,49 +205,54 @@ export default function AppleUploadPanel({
 
       {/* Date Continuity Status */}
       {dateAnalysis && dateAnalysis.totalLoadedFiles > 1 && (
-        <div className="p-3.5 bg-white rounded-apple-sm border border-[#d2d2d7] flex items-center justify-between text-[13px]">
+        <div className="p-3.5 bg-white rounded-apple-sm border border-[#d2d2d7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px] sm:text-[13px]">
           {dateAnalysis.missingDates && dateAnalysis.missingDates.length > 0 ? (
-            <div className="flex items-center space-x-2 text-[#ff3b30]">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
-              <span>
-                <strong>Missing Dates: </strong>
-                {dateAnalysis.missingDates.join(', ')} between {dateAnalysis.dateRange.start} and {dateAnalysis.dateRange.end}
-              </span>
+            <div className="flex items-start space-x-2 text-[#ff3b30] min-w-0">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+              <div className="break-words">
+                <span className="font-semibold text-[#1d1d1f]">Missing Dates: </span>
+                <span className="font-mono">{dateAnalysis.missingDates.join(', ')}</span>{' '}
+                <span className="text-[#6e6e73]">
+                  (between {dateAnalysis.dateRange.start} and {dateAnalysis.dateRange.end})
+                </span>
+              </div>
             </div>
           ) : (
-            <div className="flex items-center space-x-2 text-[#34c759]">
+            <div className="flex items-center space-x-2 text-[#34c759] min-w-0">
               <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-              <span className="text-[#1d1d1f]">
-                <strong>Continuous Sequence: </strong>
-                All {dateAnalysis.totalLoadedFiles} reports verified ({dateAnalysis.dateRange.start} to {dateAnalysis.dateRange.end})
-              </span>
+              <div className="text-[#1d1d1f] break-words">
+                <span className="font-semibold">Continuous Timeline: </span>
+                <span className="text-[#6e6e73]">
+                  All {dateAnalysis.totalLoadedFiles} daily reports verified ({dateAnalysis.dateRange.start} to {dateAnalysis.dateRange.end})
+                </span>
+              </div>
             </div>
           )}
 
-          <span className="text-[12px] text-[#6e6e73] font-medium hidden sm:inline">
-            {totalLoadedRecords.toLocaleString()} rows detected
+          <span className="text-[11px] sm:text-[12px] text-[#6e6e73] font-medium self-end sm:self-center bg-[#f5f5f7] px-2 py-0.5 rounded">
+            {totalLoadedRecords.toLocaleString()} rows
           </span>
         </div>
       )}
 
       {/* Worksheets Selector Card */}
-      <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-5 space-y-3">
+      <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="flex items-center space-x-2">
-            <Layers className="w-4 h-4 text-[#0071e3]" />
-            <h4 className="text-[15px] font-semibold text-[#1d1d1f]">
+            <Layers className="w-4 h-4 text-[#0071e3] flex-shrink-0" />
+            <h4 className="text-[14px] sm:text-[15px] font-semibold text-[#1d1d1f]">
               Worksheets to Include in Merge
             </h4>
-            <span className="text-[12px] text-[#86868b]">
-              ({selectedSheets.length} of {worksheets.length} selected)
+            <span className="text-[11px] sm:text-[12px] text-[#86868b]">
+              ({selectedSheets.length}/{worksheets.length})
             </span>
           </div>
 
-          <div className="flex items-center space-x-3 text-[12px]">
+          <div className="flex items-center space-x-2 text-[12px] flex-wrap">
             <button
               type="button"
               onClick={onSelectAllSheets}
-              className="text-[#0071e3] hover:underline font-medium"
+              className="text-[#0071e3] hover:underline font-medium py-0.5"
             >
               Select all
             </button>
@@ -255,7 +260,7 @@ export default function AppleUploadPanel({
             <button
               type="button"
               onClick={onSelectInterruptionOnly}
-              className="text-[#0071e3] hover:underline font-medium"
+              className="text-[#0071e3] hover:underline font-medium py-0.5"
             >
               Interruption only
             </button>
@@ -263,15 +268,15 @@ export default function AppleUploadPanel({
             <button
               type="button"
               onClick={onClearAllSheets}
-              className="text-[#86868b] hover:text-[#ff3b30]"
+              className="text-[#86868b] hover:text-[#ff3b30] py-0.5"
             >
               Clear
             </button>
           </div>
         </div>
 
-        {/* Worksheet Toggle Badges */}
-        <div className="flex flex-wrap gap-2 pt-1">
+        {/* Worksheet Toggle Badges: Mobile friendly touch targets */}
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
           {worksheets.map((sheet) => {
             const isSelected = selectedSheets.includes(sheet.name);
             return (
@@ -279,43 +284,43 @@ export default function AppleUploadPanel({
                 key={sheet.name}
                 type="button"
                 onClick={() => onToggleSheet(sheet.name)}
-                className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-apple-pill text-[12px] font-medium transition-all ${
+                className={`min-h-[36px] sm:min-h-[32px] inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-apple-pill text-[12px] font-medium transition-all ${
                   isSelected
                     ? 'bg-[#1d1d1f] text-white shadow-xs'
-                    : 'bg-[#f5f5f7] hover:bg-[#e5e5ea] text-[#6e6e73]'
+                    : 'bg-[#f5f5f7] hover:bg-[#e5e5ea] active:bg-[#d2d2d7] text-[#6e6e73]'
                 }`}
               >
-                {isSelected && <Check className="w-3 h-3 stroke-[2.5]" />}
-                <span>{sheet.name}</span>
+                {isSelected && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
+                <span className="truncate">{sheet.name}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Uploaded Files Table Card */}
+      {/* Uploaded Files List Card: Mobile optimized rows */}
       {files.length > 0 && (
         <div className="bg-white rounded-apple-md border border-[#d2d2d7] overflow-hidden">
-          <div className="p-4 border-b border-[#f5f5f7] flex items-center justify-between">
+          <div className="p-3.5 sm:p-4 border-b border-[#f5f5f7] flex items-center justify-between">
             <div>
-              <h4 className="text-[15px] font-semibold text-[#1d1d1f]">
+              <h4 className="text-[14px] sm:text-[15px] font-semibold text-[#1d1d1f]">
                 Loaded Workbooks ({files.length})
               </h4>
-              <p className="text-[12px] text-[#6e6e73]">
-                {totalLoadedRecords.toLocaleString()} total rows across {files.length} daily logs
+              <p className="text-[11px] sm:text-[12px] text-[#6e6e73]">
+                {totalLoadedRecords.toLocaleString()} total rows ready for consolidation
               </p>
             </div>
 
             <button
               type="button"
               onClick={onClearFiles}
-              className="text-[12px] text-[#ff3b30] hover:underline font-medium"
+              className="text-[12px] text-[#ff3b30] hover:underline font-medium p-1"
             >
               Clear all
             </button>
           </div>
 
-          <div className="max-h-[260px] overflow-y-auto divide-y divide-[#f5f5f7]">
+          <div className="max-h-[300px] overflow-y-auto divide-y divide-[#f5f5f7] touch-scroll">
             {files.map((file) => {
               const rows = file.sheetSummaries
                 ? file.sheetSummaries.reduce((sum, s) => sum + (s.dataRowCount || 0), 0)
@@ -324,33 +329,46 @@ export default function AppleUploadPanel({
               return (
                 <div
                   key={file.id}
-                  className="px-4 py-2.5 flex items-center justify-between hover:bg-[#fbfbfd] transition-colors text-[13px]"
+                  className="p-3 sm:px-4 sm:py-2.5 flex items-center justify-between hover:bg-[#fbfbfd] transition-colors text-[12px] sm:text-[13px] gap-2"
                 >
-                  <div className="flex items-center space-x-3 min-w-0">
-                    <FileSpreadsheet className="w-4 h-4 text-[#0071e3] flex-shrink-0" />
-                    <span className="font-medium text-[#1d1d1f] truncate">
-                      {file.filename}
-                    </span>
-                    {file.isDuplicate && (
-                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 font-medium">
-                        Duplicate
-                      </span>
-                    )}
+                  <div className="flex items-start sm:items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1">
+                    <FileSpreadsheet className="w-4 h-4 text-[#0071e3] flex-shrink-0 mt-0.5 sm:mt-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center space-x-1.5 flex-wrap">
+                        <span className="font-medium text-[#1d1d1f] truncate block max-w-[200px] sm:max-w-none">
+                          {file.filename}
+                        </span>
+                        {file.isDuplicate && (
+                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 font-medium">
+                            Duplicate
+                          </span>
+                        )}
+                      </div>
+                      {/* Mobile metadata row */}
+                      <div className="flex sm:hidden items-center space-x-2 text-[11px] text-[#86868b] mt-0.5">
+                        {file.reportDate && <span>{file.reportDate}</span>}
+                        <span>•</span>
+                        <span>{rows.toLocaleString()} rows</span>
+                        <span>•</span>
+                        <span>{formatSize(file.size)}</span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex items-center space-x-4 flex-shrink-0 text-[12px] text-[#6e6e73]">
+                  {/* Desktop metadata & action */}
+                  <div className="flex items-center space-x-3 sm:space-x-4 flex-shrink-0 text-[12px] text-[#6e6e73]">
                     {file.reportDate && (
-                      <span className="font-mono text-[#1d1d1f]">{file.reportDate}</span>
+                      <span className="hidden sm:inline font-mono text-[#1d1d1f]">{file.reportDate}</span>
                     )}
-                    <span>{rows.toLocaleString()} rows</span>
-                    <span className="hidden sm:inline">{formatSize(file.size)}</span>
+                    <span className="hidden sm:inline">{rows.toLocaleString()} rows</span>
+                    <span className="hidden md:inline">{formatSize(file.size)}</span>
                     <button
                       type="button"
                       onClick={() => onRemoveFile(file.id)}
-                      className="text-[#86868b] hover:text-[#ff3b30] p-1"
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-[#86868b] hover:text-[#ff3b30] hover:bg-[#f5f5f7] transition-colors"
                       title="Remove file"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -362,4 +380,3 @@ export default function AppleUploadPanel({
     </div>
   );
 }
-

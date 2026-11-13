@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileSpreadsheet, Download, Filter, Trash2, ArrowRight } from 'lucide-react';
+import { FileSpreadsheet, Download, Filter, RotateCcw } from 'lucide-react';
 
 export default function AppleHistoryPanel({
   reports = [],
@@ -8,10 +8,10 @@ export default function AppleHistoryPanel({
   onClearHistory,
 }) {
   return (
-    <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-5 space-y-4 animate-fadeIn">
+    <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-4 sm:p-5 space-y-4 animate-fadeIn">
       <div className="flex items-center justify-between pb-3 border-b border-[#f5f5f7]">
         <div>
-          <h3 className="text-[16px] font-semibold text-[#1d1d1f] tracking-tight">
+          <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#1d1d1f] tracking-tight">
             Merged Workbooks ({reports.length})
           </h3>
           <p className="text-[12px] text-[#6e6e73]">
@@ -23,7 +23,7 @@ export default function AppleHistoryPanel({
           <button
             type="button"
             onClick={onClearHistory}
-            className="text-[12px] text-[#ff3b30] hover:underline"
+            className="text-[12px] text-[#ff3b30] hover:underline p-1"
           >
             Clear history
           </button>
@@ -43,17 +43,17 @@ export default function AppleHistoryPanel({
           {reports.map((report) => (
             <div
               key={report.id}
-              className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#fbfbfd] px-2 rounded-apple-sm transition-colors"
+              className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#fbfbfd] px-1 sm:px-2 rounded-apple-sm transition-colors"
             >
-              <div className="flex items-center space-x-3 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-[#f5f5f7] text-[#0071e3] flex items-center justify-center flex-shrink-0">
+              <div className="flex items-start sm:items-center space-x-3 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-full bg-[#f5f5f7] text-[#0071e3] flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0">
                   <FileSpreadsheet className="w-4 h-4 stroke-[1.8]" />
                 </div>
-                <div className="min-w-0">
-                  <h4 className="text-[14px] font-medium text-[#1d1d1f] truncate">
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-[13px] sm:text-[14px] font-medium text-[#1d1d1f] truncate">
                     {report.filename}
                   </h4>
-                  <div className="flex items-center space-x-2.5 text-[12px] text-[#6e6e73] mt-0.5">
+                  <div className="flex items-center space-x-2 text-[11px] sm:text-[12px] text-[#6e6e73] mt-0.5 flex-wrap">
                     <span className="font-semibold text-[#1d1d1f]">
                       {(report.totalRows || 0).toLocaleString()} rows
                     </span>
@@ -72,20 +72,21 @@ export default function AppleHistoryPanel({
                 </div>
               </div>
 
-              <div className="flex items-center space-x-2 self-start sm:self-center">
+              {/* Action buttons: Responsive full width on phones */}
+              <div className="flex items-center space-x-2 w-full sm:w-auto pt-1 sm:pt-0">
                 <button
                   type="button"
                   onClick={() => onViewInFilter(report.id)}
-                  className="inline-flex items-center space-x-1 px-3 py-1.5 bg-[#f5f5f7] hover:bg-[#e5e5ea] text-[#1d1d1f] text-[12px] font-medium rounded-apple-pill transition-all"
+                  className="flex-1 sm:flex-initial min-h-[38px] inline-flex items-center justify-center space-x-1 px-3.5 py-1.5 bg-[#f5f5f7] hover:bg-[#e5e5ea] active:bg-[#d2d2d7] text-[#1d1d1f] text-[12px] font-medium rounded-apple-pill transition-all"
                 >
-                  <Filter className="w-3 h-3 text-[#6e6e73]" />
+                  <Filter className="w-3.5 h-3.5 text-[#6e6e73]" />
                   <span>View Records</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onDownload(report.blob, report.filename)}
-                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium rounded-apple-pill transition-all active:scale-[0.98] shadow-xs"
+                  className="flex-1 sm:flex-initial min-h-[38px] inline-flex items-center justify-center space-x-1.5 px-4 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium rounded-apple-pill transition-all active:scale-[0.98] shadow-xs"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -98,4 +99,3 @@ export default function AppleHistoryPanel({
     </div>
   );
 }
-

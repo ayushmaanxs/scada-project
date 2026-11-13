@@ -6,6 +6,8 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   body {
@@ -16,6 +18,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   /* Table styling */
@@ -29,6 +33,7 @@
   input[type="date"],
   select {
     color: #1d1d1f;
+    -webkit-appearance: none;
   }
 
   input[type="text"]:focus,
@@ -37,6 +42,15 @@
     outline: none;
     border-color: #0071e3;
     box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+  }
+
+  /* Prevent auto-zooming on iOS Safari when tapping inputs */
+  @media screen and (max-width: 640px) {
+    input[type="text"],
+    input[type="date"],
+    select {
+      font-size: 16px !important;
+    }
   }
 }
 
@@ -59,9 +73,14 @@
   background: #86868b;
 }
 
+/* iOS momentum touch scrolling */
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
 /* Apple blur utilities */
 .apple-glass {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
@@ -76,7 +95,7 @@
 @keyframes appleFadeIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -85,7 +104,7 @@
 }
 
 .apple-animate-in {
-  animation: appleFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: appleFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

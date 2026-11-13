@@ -500,12 +500,12 @@ export default function App() {
       />
 
       {/* Main Workspace Area */}
-      <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 pb-12">
+      <main className="flex-1 w-full max-w-[1200px] mx-auto px-3 sm:px-6 pt-3.5 sm:pt-6 pb-8 sm:pb-12">
         {/* ====================================================================
             TAB 1: UPLOAD & MERGE (Direct, Clean, Multiple Merge Buttons!)
             ==================================================================== */}
         {activeTab === 'management' && (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* Upload Area & Worksheets Selector */}
             <AppleUploadPanel
               files={files}

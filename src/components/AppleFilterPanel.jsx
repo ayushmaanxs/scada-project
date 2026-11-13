@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Table as TableIcon,
   FileSpreadsheet,
+  MoveHorizontal,
 } from 'lucide-react';
 
 export default function AppleFilterPanel({
@@ -49,11 +50,11 @@ export default function AppleFilterPanel({
   };
 
   return (
-    <div className="space-y-4 animate-fadeIn">
+    <div className="space-y-3.5 sm:space-y-4 animate-fadeIn">
       {/* Worksheet Switcher & Source Selector */}
-      <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        {/* Worksheet Tabs */}
-        <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+      <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-3 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        {/* Worksheet Tabs: Horizontal Touch-Scroll */}
+        <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none touch-scroll -mx-1 px-1">
           {worksheets.map((ws) => (
             <button
               key={ws.name}
@@ -62,10 +63,10 @@ export default function AppleFilterPanel({
                 setActiveWorksheet(ws.name);
                 onResetFilters();
               }}
-              className={`px-3.5 py-1 text-[12px] font-medium rounded-apple-pill whitespace-nowrap transition-all ${
+              className={`min-h-[34px] px-3.5 py-1 text-[12px] font-medium rounded-apple-pill whitespace-nowrap transition-all flex-shrink-0 ${
                 activeWorksheet === ws.name
                   ? 'bg-[#1d1d1f] text-white shadow-xs'
-                  : 'bg-[#f5f5f7] hover:bg-[#e5e5ea] text-[#6e6e73]'
+                  : 'bg-[#f5f5f7] hover:bg-[#e5e5ea] active:bg-[#d2d2d7] text-[#6e6e73]'
               }`}
             >
               {ws.name}
@@ -74,14 +75,14 @@ export default function AppleFilterPanel({
         </div>
 
         {/* Data Source Selector */}
-        <div className="flex items-center space-x-2 self-start md:self-auto flex-shrink-0">
-          <span className="text-[11px] font-medium text-[#86868b] uppercase tracking-wide">
+        <div className="flex items-center space-x-2 w-full md:w-auto flex-shrink-0 pt-1 md:pt-0 border-t md:border-t-0 border-[#f5f5f7]">
+          <span className="text-[11px] font-medium text-[#86868b] uppercase tracking-wide flex-shrink-0">
             Source:
           </span>
           <select
             value={activeFileSource}
             onChange={(e) => setActiveFileSource(e.target.value)}
-            className="h-8 px-2.5 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
+            className="w-full md:w-auto h-8 px-2.5 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
           >
             <option value="all">All Loaded Files ({files.length})</option>
             {mergedReports.map((m) => (
@@ -99,10 +100,10 @@ export default function AppleFilterPanel({
       </div>
 
       {/* Quick Filter Bar */}
-      <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-4 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-apple-md border border-[#d2d2d7] p-3.5 sm:p-4 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           {/* Spotlight Search Input */}
-          <div className="relative w-full sm:w-[300px]">
+          <div className="relative w-full sm:w-[280px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#86868b]" />
             <input
               type="text"
@@ -113,14 +114,14 @@ export default function AppleFilterPanel({
             />
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center space-x-2">
+          {/* Action Buttons: Responsive for phones */}
+          <div className="flex items-center justify-between sm:justify-end space-x-2 pt-1 sm:pt-0">
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex items-center space-x-1 text-[12px] text-[#86868b] hover:text-[#ff3b30] px-2 py-1"
+              className="inline-flex items-center space-x-1 text-[12px] text-[#86868b] hover:text-[#ff3b30] px-2 py-1.5 rounded-apple-pill"
             >
-              <RotateCcw className="w-3 h-3" />
+              <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
             </button>
 
@@ -128,25 +129,28 @@ export default function AppleFilterPanel({
               type="button"
               disabled={isExporting}
               onClick={onExportFiltered}
-              className="inline-flex items-center space-x-1.5 px-4 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium rounded-apple-pill transition-all active:scale-[0.98] shadow-xs disabled:opacity-50"
+              className="inline-flex items-center space-x-1.5 px-4 py-1.5 sm:py-1.5 min-h-[34px] bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium rounded-apple-pill transition-all active:scale-[0.98] shadow-xs disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export Filtered ({previewData.totalCount.toLocaleString()})</span>
+              <span>
+                <span className="hidden sm:inline">Export Filtered </span>
+                <span className="inline sm:hidden">Export </span>({previewData.totalCount.toLocaleString()})
+              </span>
             </button>
           </div>
         </div>
 
-        {/* Dynamic Column Filter Dropdowns */}
+        {/* Dynamic Column Filter Dropdowns: Responsive 2-col or 4-col */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#f5f5f7]">
           {/* Feeder Filter */}
-          <div>
-            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1">
+          <div className="min-w-0">
+            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1 truncate">
               Feeder Name
             </label>
             <select
               value={filters['NAME OF FEEDER'] || ''}
               onChange={(e) => onFilterChange('NAME OF FEEDER', e.target.value)}
-              className="w-full h-7 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
+              className="w-full h-8 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3] truncate"
             >
               <option value="">All Feeders</option>
               {previewData.filterOptions?.feeders?.map((f) => (
@@ -158,14 +162,14 @@ export default function AppleFilterPanel({
           </div>
 
           {/* Substation PSS Filter */}
-          <div>
-            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1">
-              Substation PSS
+          <div className="min-w-0">
+            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1 truncate">
+              Substation (PSS)
             </label>
             <select
               value={filters['NAME OF PSS/GSS'] || ''}
               onChange={(e) => onFilterChange('NAME OF PSS/GSS', e.target.value)}
-              className="w-full h-7 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
+              className="w-full h-8 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3] truncate"
             >
               <option value="">All Substations</option>
               {previewData.filterOptions?.pss?.map((p) => (
@@ -177,14 +181,14 @@ export default function AppleFilterPanel({
           </div>
 
           {/* Division Filter */}
-          <div>
-            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1">
+          <div className="min-w-0">
+            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1 truncate">
               Division
             </label>
             <select
               value={filters['NAME OF DIVISION'] || ''}
               onChange={(e) => onFilterChange('NAME OF DIVISION', e.target.value)}
-              className="w-full h-7 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
+              className="w-full h-8 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3] truncate"
             >
               <option value="">All Divisions</option>
               {previewData.filterOptions?.divisions?.map((d) => (
@@ -196,14 +200,14 @@ export default function AppleFilterPanel({
           </div>
 
           {/* Interruption Type Filter */}
-          <div>
-            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1">
+          <div className="min-w-0">
+            <label className="block text-[10px] font-medium text-[#86868b] uppercase tracking-wider mb-1 truncate">
               Interruption Type
             </label>
             <select
               value={filters['INTERRUPTION TYPE'] || ''}
               onChange={(e) => onFilterChange('INTERRUPTION TYPE', e.target.value)}
-              className="w-full h-7 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3]"
+              className="w-full h-8 px-2 bg-white border border-[#d2d2d7] rounded-apple-sm text-[12px] text-[#1d1d1f] focus:outline-none focus:ring-1 focus:ring-[#0071e3] truncate"
             >
               <option value="">All Types</option>
               {previewData.filterOptions?.interruptionTypes?.map((t) => (
@@ -216,13 +220,25 @@ export default function AppleFilterPanel({
         </div>
       </div>
 
-      {/* Apple Data Preview Table */}
+      {/* Apple Data Preview Table Card */}
       <div className="bg-white rounded-apple-md border border-[#d2d2d7] overflow-hidden shadow-xs">
-        <div className="overflow-x-auto max-h-[500px] apple-scrollbar">
+        {/* Mobile Swipe Cue Banner */}
+        <div className="sm:hidden px-3 py-1.5 bg-[#f5f5f7] border-b border-[#d2d2d7] text-[11px] text-[#86868b] flex items-center justify-between select-none">
+          <span className="flex items-center space-x-1">
+            <MoveHorizontal className="w-3.5 h-3.5 text-[#0071e3]" />
+            <span>Swipe horizontally to view all columns</span>
+          </span>
+          <span className="font-semibold text-[#1d1d1f]">
+            {previewData.headers?.length || 0} cols
+          </span>
+        </div>
+
+        {/* Scroll Container with smooth touch momentum */}
+        <div className="overflow-x-auto max-h-[500px] apple-scrollbar touch-scroll">
           <table className="w-full border-collapse text-left">
             <thead className="sticky top-0 z-10 bg-[#f5f5f7] border-b border-[#d2d2d7]">
               <tr>
-                <th className="py-2.5 px-3.5 text-[12px] font-semibold text-[#6e6e73] select-none w-12">
+                <th className="py-2.5 px-3 text-[11px] sm:text-[12px] font-semibold text-[#6e6e73] select-none w-10 sm:w-12 sticky left-0 bg-[#f5f5f7] z-20 shadow-[1px_0_0_0_#d2d2d7]">
                   #
                 </th>
                 {previewData.headers?.map((header) => {
@@ -231,7 +247,7 @@ export default function AppleFilterPanel({
                     <th
                       key={header}
                       onClick={() => onColumnHeaderSort(header)}
-                      className="py-2.5 px-3.5 text-[12px] font-semibold text-[#6e6e73] cursor-pointer hover:text-[#1d1d1f] transition-colors select-none whitespace-nowrap"
+                      className="py-2.5 px-3 sm:px-3.5 text-[11px] sm:text-[12px] font-semibold text-[#6e6e73] cursor-pointer hover:text-[#1d1d1f] transition-colors select-none whitespace-nowrap"
                     >
                       <div className="inline-flex items-center space-x-1">
                         <span>{formatHeader(header)}</span>
@@ -247,16 +263,16 @@ export default function AppleFilterPanel({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#f5f5f7] text-[13px] text-[#1d1d1f]">
+            <tbody className="divide-y divide-[#f5f5f7] text-[12px] sm:text-[13px] text-[#1d1d1f]">
               {previewData.records && previewData.records.length > 0 ? (
                 previewData.records.map((row, idx) => {
                   const rowNum = (page - 1) * pageSize + idx + 1;
                   return (
                     <tr
                       key={row._uniqueKey || idx}
-                      className="h-[44px] hover:bg-[#fbfbfd] transition-colors"
+                      className="h-[40px] sm:h-[44px] hover:bg-[#fbfbfd] transition-colors"
                     >
-                      <td className="py-2 px-3.5 text-[11px] font-mono text-[#86868b]">
+                      <td className="py-2 px-3 text-[11px] font-mono text-[#86868b] sticky left-0 bg-white z-10 shadow-[1px_0_0_0_#f5f5f7]">
                         {rowNum}
                       </td>
                       {previewData.headers?.map((h) => {
@@ -265,7 +281,7 @@ export default function AppleFilterPanel({
                         return (
                           <td
                             key={`${idx}_${h}`}
-                            className={`py-2 px-3.5 whitespace-nowrap text-[13px] ${
+                            className={`py-2 px-3 sm:px-3.5 whitespace-nowrap text-[12px] sm:text-[13px] ${
                               isNum ? 'text-right font-mono' : 'text-left'
                             }`}
                           >
@@ -302,9 +318,9 @@ export default function AppleFilterPanel({
           </table>
         </div>
 
-        {/* Table Footer with Apple Pagination */}
-        <div className="p-3.5 bg-white border-t border-[#d2d2d7] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px]">
-          <div className="text-[#6e6e73]">
+        {/* Table Footer with Apple Pagination: Mobile thumb friendly */}
+        <div className="p-3 sm:p-3.5 bg-white border-t border-[#d2d2d7] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[12px]">
+          <div className="text-[#6e6e73] text-center sm:text-left text-[11px] sm:text-[12px]">
             Showing{' '}
             <strong className="text-[#1d1d1f] font-semibold">
               {previewData.totalCount > 0 ? (page - 1) * pageSize + 1 : 0}
@@ -325,12 +341,13 @@ export default function AppleFilterPanel({
               type="button"
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
-              className="w-7 h-7 rounded-full border border-[#d2d2d7] flex items-center justify-center text-[#1d1d1f] hover:bg-[#f5f5f7] disabled:opacity-30 disabled:pointer-events-none transition-all"
+              className="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-[#d2d2d7] flex items-center justify-center text-[#1d1d1f] hover:bg-[#f5f5f7] active:bg-[#e5e5ea] disabled:opacity-30 disabled:pointer-events-none transition-all"
+              aria-label="Previous page"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <span className="text-[11px] font-medium text-[#1d1d1f] px-2 select-none">
+            <span className="text-[12px] font-medium text-[#1d1d1f] px-2 select-none">
               Page {page} of {previewData.totalPages || 1}
             </span>
 
@@ -338,9 +355,10 @@ export default function AppleFilterPanel({
               type="button"
               disabled={page >= previewData.totalPages}
               onClick={() => onPageChange(page + 1)}
-              className="w-7 h-7 rounded-full border border-[#d2d2d7] flex items-center justify-center text-[#1d1d1f] hover:bg-[#f5f5f7] disabled:opacity-30 disabled:pointer-events-none transition-all"
+              className="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-[#d2d2d7] flex items-center justify-center text-[#1d1d1f] hover:bg-[#f5f5f7] active:bg-[#e5e5ea] disabled:opacity-30 disabled:pointer-events-none transition-all"
+              aria-label="Next page"
             >
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -348,4 +366,3 @@ export default function AppleFilterPanel({
     </div>
   );
 }
-
